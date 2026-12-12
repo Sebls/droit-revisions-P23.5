@@ -43,7 +43,7 @@ a:hover { color: var(--bs-link-hover-color); }
 .sidebar-resource { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
 .sidebar-resource a { display: block; padding: 5px 8px; color: var(--text-muted); text-decoration: none; }
 .sidebar-resource small { color: #777; margin-left: 4px; }
-.reading-pane { padding: 40px 48px 64px; min-width: 0; }
+.reading-pane { padding: 40px 48px 64px; min-width: 0; container-type: inline-size; }
 .reading-column { width: 100%; max-width: var(--reading-width); margin-inline: auto; }
 .page-outline { margin: 0 0 28px; color: var(--text-muted); font-size: 13px; }
 .page-outline > summary { cursor: pointer; width: fit-content; }
@@ -71,10 +71,14 @@ a:hover { color: var(--bs-link-hover-color); }
 .markdown-reading input[type="checkbox"] { appearance: none; width: 16px; height: 16px; margin: 0 8px 0 -21px; vertical-align: -2px; border: 1px solid #aaa; border-radius: 4px; background: #fff; opacity: 1; }
 .markdown-reading input[type="checkbox"]:checked { background: var(--link-color); border-color: var(--link-color); }
 .markdown-reading input[type="checkbox"]:checked::after { content: ""; display: block; width: 5px; height: 9px; margin: 1px 4px; transform: rotate(45deg); border: solid white; border-width: 0 2px 2px 0; }
-.table-scroll { max-width: 100%; overflow-x: auto; margin: 20px 0; }
-.markdown-reading table.table { width: auto; margin: 0; border-collapse: collapse; font-size: 16px; --bs-table-bg: transparent; --bs-table-striped-bg: transparent; --bs-table-hover-bg: #fafafa; --bs-table-color: var(--text-normal); }
+/* Let tables use the reading pane's spare space while prose stays at 700px.
+   On narrow screens, keep any overflow inside the keyboard-accessible wrapper. */
+.table-scroll { position: relative; left: 50%; transform: translateX(-50%); width: max-content; max-width: 100%; max-width: 100cqw; overflow-x: auto; margin: 20px 0; }
+.markdown-reading table.table { width: max-content; max-width: 100%; margin: 0 auto; border-collapse: collapse; overflow-wrap: normal; word-break: normal; font-size: 16px; --bs-table-bg: transparent; --bs-table-striped-bg: transparent; --bs-table-hover-bg: #fafafa; --bs-table-color: var(--text-normal); }
 .markdown-reading table.table > :not(caption) > * > * { padding: 6px 10px; border: 1px solid var(--border-subtle); box-shadow: none; }
-.markdown-reading th { font-weight: 650; }
+.markdown-reading th { font-weight: 650; white-space: nowrap; }
+/* Bound long values so they wrap even when the reading pane is very wide. */
+.markdown-reading td { max-width: 48ch; white-space: normal; overflow-wrap: anywhere; }
 .markdown-reading blockquote { margin: 20px 0; padding: 0 0 0 20px; border-left: 3px solid #ddd; color: var(--text-muted); }
 /* obsidian_callouts emits .admonition, rather than Obsidian's .callout. */
 .markdown-reading .admonition { --callout-color: 8, 109, 221; margin: 20px 0; padding: 12px 12px 12px 24px; border: 0; border-radius: 8px; background: rgba(var(--callout-color), .08); color: var(--text-normal); }
@@ -131,5 +135,7 @@ body.navigation-collapsed .reading-layout, body.navigation-collapsed .reading-to
   .reading-layout.container { margin: 0; }
   .reading-pane { padding: 0; }
   .reading-column { max-width: none; }
-  .table-scroll { overflow: visible; }
+  .table-scroll { left: auto; transform: none; width: auto; max-width: 100%; overflow: visible; }
+  .markdown-reading table.table { width: auto; }
+  .markdown-reading th { white-space: normal; }
 }
