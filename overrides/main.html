@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ config.site_description|e }}">
+  <meta name="color-scheme" content="light">
+  {% if page and page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url|e }}">{% endif %}
+  <title>{% if page and page.title %}{{ page.title }} · {% endif %}{{ config.site_name }}</title>
+  <link rel="icon" href="{{ 'img/favicon.ico'|url }}">
+  <link rel="stylesheet" href="{{ 'css/bootstrap.min.css'|url }}">
+  {% for path in config.extra_css %}<link rel="stylesheet" href="{{ path|url }}">{% endfor %}
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="navbar reading-toolbar" aria-label="Barre de lecture">
+    <button class="icon-button" id="navigation-toggle" type="button" aria-controls="file-navigation" aria-expanded="true" aria-label="Replier la navigation" title="Afficher ou replier la navigation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+    </button>
+    {% if page and page.previous_page %}<a class="icon-button" rel="prev" href="{{ page.previous_page.url|url }}" aria-label="Note précédente" title="Note précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a>{% endif %}
+    {% if page and page.next_page %}<a class="icon-button" rel="next" href="{{ page.next_page.url|url }}" aria-label="Note suivante" title="Note suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5 7 7-7 7M5 12h14"/></svg></a>{% endif %}
+    <span class="note-name">{% if page %}{{ page.file.name if not page.is_homepage else config.site_name }}{% else %}{{ config.site_name }}{% endif %}</span>
+    {% if 'search' in config.plugins %}
+    <button class="icon-button" type="button" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal" aria-label="Rechercher dans les notes" title="Rechercher dans les notes (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+    {% endif %}
+  </header>
+  <div class="container reading-layout">
+    <aside id="file-navigation" class="file-sidebar" aria-label="Navigation des notes">
+      <a class="vault-name" href="{{ nav.homepage.url|url }}">droit-examen</a>
+      {% macro tree(items, parent_path='') %}
+      <ul class="file-tree">
+        {% for item in items %}
+        <li>
+          {% if item.children %}
+          <details data-folder="{{ (parent_path ~ '/' ~ item.title)|e }}" {% if item.active %}open{% endif %}>
+            <summary>{{ {'Annales': 'Annales', 'Par annee': 'Par année', 'Recueils': 'Recueils', 'Connaissances generales': 'Connaissances générales', 'Mini cas': 'Mini-cas'}.get(item.title, item.title) }}</summary>
+            {{ tree(item.children, parent_path ~ '/' ~ item.title) }}
+          </details>
+          {% else %}
+          <a href="{{ item.url|url }}" title="{{ item.title|e }}" {% if item.active %}class="is-active" aria-current="page"{% endif %}>{{ item.file.name if item.file and item.file.name != 'index' else item.title }}</a>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% endmacro %}
+      <nav aria-label="Fichiers">{{ tree(nav) }}</nav>
+      <div class="sidebar-resource"><a href="{{ 'ressources/P17_intro_droit.pdf'|url }}">Cours d’introduction au droit <small>PDF</small></a></div>
+    </aside>
+    <main id="contenu" class="reading-pane" tabindex="-1">
+      <div class="reading-column">
+        {% if page and page.toc %}
+        <details class="page-outline">
+          <summary>Sommaire de la note</summary>
+          <nav aria-label="Sommaire de la note">
+            {% macro outline(items) %}
+            <ul>{% for item in items %}<li><a href="{{ item.url }}">{{ item.title }}</a>{% if item.children %}{{ outline(item.children) }}{% endif %}</li>{% endfor %}</ul>
+            {% endmacro %}
+            {{ outline(page.toc) }}
+          </nav>
+        </details>
+        {% endif %}
+        <article class="markdown-reading">{% block content %}{% include 'content.html' %}{% endblock %}</article>
+        <footer class="reading-footer">
+          <nav aria-label="Notes précédente et suivante">
+            {% if page and page.previous_page %}<a rel="prev" href="{{ page.previous_page.url|url }}">← Note précédente</a>{% endif %}
+            {% if page and page.next_page %}<a rel="next" href="{{ page.next_page.url|url }}">Note suivante →</a>{% endif %}
+          </nav>
+          <p>Publié avec <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="{{ 'js/bootstrap.bundle.min.js'|url }}"></script>
+  <script>var base_url = {{ base_url|tojson }}, shortcuts = {{ config.theme.shortcuts|tojson }};</script>
+  <script src="{{ 'js/base.js'|url }}"></script>
+  {% for script in config.extra_javascript %}{{ script|script_tag }}{% endfor %}
+  {% if 'search' in config.plugins %}{% include 'search-modal.html' %}{% endif %}
+  {% include 'keyboard-modal.html' %}
+</body>
+</html>

@@ -10,3 +10,26 @@ droit-examen/.obsidian/workspace-mobile.json
 # Sources et rapports locaux
 /sources-originales/
 /[Aa][Uu][Dd][Ii][Tt]*
+
+# MkDocs et environnement Python local
+/.venv/
+/site/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+*.egg-info/
+
+# Secrets et réglages locaux
+.env
+.env.*
+!.env.example
+/.idea/
+/.vscode/
+droit-examen/.trash/
+
+# Références locales pour le style MkDocs
+/style-references/

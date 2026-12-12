@@ -1,0 +1,40 @@
+---
+site_name: Réviser l’examen d’introduction au droit
+site_url: https://sebls.github.io/droit-revisions-P23.5/
+site_description: Cours, fiches de révision et annales d’introduction au droit.
+docs_dir: droit-examen
+site_dir: site
+
+hooks:
+  - scripts/markdown_compat.py
+
+theme:
+  name: mkdocs
+  locale: fr
+  custom_dir: overrides
+  color_mode: light
+  highlightjs: false
+
+exclude_docs: |
+  .obsidian/
+  .trash/
+
+plugins:
+  - search:
+      lang: fr
+  - obsidian-bridge:
+      warn_on_invalid_links: true
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/name:markdown.extensions.toc.slugify_unicode
+  - obsidian_callouts
+  - pymdownx.tasklist
+
+extra_css:
+  - assets/stylesheets/reading.css
+
+extra_javascript:
+  - assets/javascripts/reading.js
