@@ -1,6 +1,8 @@
 ---
 site_name: Réviser l’examen d’introduction au droit
 site_url: https://sebls.github.io/droit-revisions-P23.5/
+repo_url: https://github.com/Sebls/droit-revisions-P23.5
+repo_name: GitHub
 site_description: Cours, fiches de révision et annales d’introduction au droit.
 docs_dir: droit-examen
 site_dir: site
