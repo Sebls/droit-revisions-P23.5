@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Obsidian personal workspace state
+droit-examen/.obsidian/workspace.json
+droit-examen/.obsidian/workspace-mobile.json
+
+# Sources et rapports locaux
+/sources-originales/
+/[Aa][Uu][Dd][Ii][Tt]*
