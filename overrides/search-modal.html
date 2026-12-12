@@ -1,16 +1,12 @@
-<div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="modal-title" id="searchModalLabel">Rechercher dans les notes</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-      </div>
-      <div class="modal-body">
-        <p>Saisis un mot ou une expression pour retrouver une note.</p>
-        <label class="visually-hidden" for="mkdocs-search-query">Rechercher</label>
-        <input type="search" class="form-control" placeholder="Rechercher…" id="mkdocs-search-query" autocomplete="off">
-        <div id="mkdocs-search-results" data-no-results-text="Aucun résultat trouvé" aria-live="polite"></div>
-      </div>
-    </div>
+<div class="toolbar-search" role="search">
+  <button class="icon-button" id="search-toggle" type="button" aria-controls="search-field" aria-expanded="false" aria-label="Rechercher dans les notes" title="Rechercher dans les notes (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+  <div class="search-field" id="search-field" inert>
+    <label class="visually-hidden" for="mkdocs-search-query">Rechercher dans les notes</label>
+    <input type="search" id="mkdocs-search-query" placeholder="Rechercher dans les notes…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="mkdocs-search-results" aria-expanded="false" aria-describedby="search-status">
+    <button class="icon-button" id="search-close" type="button" aria-label="Fermer la recherche" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div class="search-dropdown" hidden>
+    <p id="search-status" role="status" aria-live="polite"></p>
+    <ul id="mkdocs-search-results" role="listbox" aria-label="Résultats de recherche"></ul>
   </div>
 </div>

@@ -1,5 +1,22 @@
-/* Keep the standard MkDocs search and keyboard shortcuts; add the file drawer. */
+/* Reading navigation and keyboard shortcuts for the custom toolbar. */
 document.addEventListener('DOMContentLoaded', () => {
+  const keyboardModal = new bootstrap.Modal(document.getElementById('mkdocs_keyboard_modal'));
+  document.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    const key = event.which || event.keyCode;
+    if (key === shortcuts.help) {
+      event.preventDefault();
+      keyboardModal.show();
+    } else if (key === shortcuts.search && document.getElementById('search-toggle')) {
+      event.preventDefault();
+      keyboardModal.hide();
+      document.getElementById('search-toggle').click();
+    } else if (!document.querySelector('.modal.show')) {
+      const direction = key === shortcuts.next ? 'next' : key === shortcuts.previous ? 'prev' : null;
+      const link = direction && document.querySelector(`.navbar a[rel="${direction}"]`);
+      if (link) location.href = link.href;
+    }
+  });
   const toggle = document.getElementById('navigation-toggle');
   const sidebar = document.getElementById('file-navigation');
   // Preserve explicit folder choices when navigating between full HTML pages.
@@ -50,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   updateNavigation();
   document.querySelectorAll('.markdown-reading table').forEach((table) => {
+    table.classList.add('table');
     const wrapper = document.createElement('div');
     wrapper.className = 'table-scroll';
     wrapper.tabIndex = 0;
